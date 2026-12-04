@@ -1,0 +1,52 @@
+YAML
+
+
+name: AI Video Factory
+
+on:
+
+  workflow_dispatch:
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Download project
+
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+
+        uses: actions/setup-python@v5
+
+        with:
+
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+
+        run: |
+
+          sudo apt-get update
+
+          sudo apt-get install -y ffmpeg
+
+      - name: Install libraries
+
+        run: |
+
+          pip install -r requirements.txt
+
+      - name: Test system
+
+        run: |
+
+          python --version
+
+          ffmpeg -version
+
+          echo "AI VIDEO FACTORY READY"
